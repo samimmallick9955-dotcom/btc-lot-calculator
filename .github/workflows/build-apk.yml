@@ -1,0 +1,39 @@
+name: Build BTC LOT CALCULATOR APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'BTC_LOT_CALCULATOR_Flutter_Source.zip'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Extract Flutter project
+        run: |
+          mkdir app
+          unzip BTC_LOT_CALCULATOR_Flutter_Source.zip -d app
+
+      - name: Build APK
+        working-directory: app/btc_lot_calculator
+        run: |
+          flutter pub get
+          flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BTC-LOT-CALCULATOR-APK
+          path: app/btc_lot_calculator/build/app/outputs/flutter-apk/app-release.apk
