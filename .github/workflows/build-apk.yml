@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'BTC_LOT_CALCULATOR_Flutter_Source.zip'
+      - '.github/workflows/build-apk.yml'
 
 jobs:
   build:
@@ -12,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -25,6 +26,10 @@ jobs:
         run: |
           mkdir app
           unzip BTC_LOT_CALCULATOR_Flutter_Source.zip -d app
+
+      - name: Create Android project
+        working-directory: app/btc_lot_calculator
+        run: flutter create --platforms=android --project-name btc_lot_calculator .
 
       - name: Build APK
         working-directory: app/btc_lot_calculator
